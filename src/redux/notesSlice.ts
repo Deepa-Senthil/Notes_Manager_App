@@ -1,7 +1,5 @@
-import { createSlice, type PayloadAction,} from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { INote, NotesState } from "../types/notes";
-
-
 
 const initialState: NotesState = {
   notes: [],
@@ -37,7 +35,7 @@ const notesSlice = createSlice({
 
 // Export actions for use in components
 export const { addNote, deleteNote, setSearchQuery, loadNotesFromStorage } =
-    notesSlice.actions;
-  
+  notesSlice.actions;
+
 // Export reducer for store
 export default notesSlice.reducer;

@@ -1,8 +1,6 @@
 import React from "react";
 import type { TextareaProps } from "../../types/automs";
 
-
-
 const Textarea: React.FC<TextareaProps> = ({ label, error, ...props }) => {
   return (
     <div className="mb-3">

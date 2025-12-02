@@ -8,19 +8,17 @@ import { addNote } from "../../redux/notesSlice";
 import type { AppDispatch } from "../../redux/store";
 import type { FormValues } from "../../types/automs";
 
-
-
 export default function NoteForm() {
-   const dispatch = useDispatch<AppDispatch>(); // Create dispatch to call Redux actions
+  const dispatch = useDispatch<AppDispatch>(); // Create dispatch to call Redux actions
 
-   const formik = useFormik<FormValues>({
-     initialValues: { title: "", description: "" }, // Default form values
-     validationSchema: noteSchema, // Apply Yup validation rules
-     onSubmit: (values, { resetForm }) => {
-       dispatch(addNote(values)); // Send new note to Redux store
-       resetForm(); // Clear the form after submit
-     },
-   });
+  const formik = useFormik<FormValues>({
+    initialValues: { title: "", description: "" }, // Default form values
+    validationSchema: noteSchema, // Apply Yup validation rules
+    onSubmit: (values, { resetForm }) => {
+      dispatch(addNote(values)); // Send new note to Redux store
+      resetForm(); // Clear the form after submit
+    },
+  });
 
   return (
     <form onSubmit={formik.handleSubmit} noValidate>

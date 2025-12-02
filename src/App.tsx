@@ -4,7 +4,6 @@ import type { INote } from "./types/notes";
 import NotesPage from "./components/pages/NotesPage";
 import { store } from "./redux/store";
 
-
 const stored = localStorage.getItem("notesData");
 store.dispatch(
   loadNotesFromStorage(stored ? (JSON.parse(stored) as INote[]) : [])

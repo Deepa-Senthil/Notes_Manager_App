@@ -4,7 +4,7 @@ import type { RootState } from "../redux/store";
 // Middleware to save notes to localStorage
 export const localStorageMiddleware: Middleware =
   (store) => (next) => (action) => {
-    const result = next(action); 
+    const result = next(action);
 
     try {
       const state = store.getState() as RootState;

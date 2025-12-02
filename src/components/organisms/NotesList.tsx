@@ -5,11 +5,10 @@ import { deleteNote } from "../../redux/notesSlice";
 import type { AppDispatch, RootState } from "../../redux/store";
 
 export default function NotesList() {
-    
   // Get notes and search text from Redux store
   const { notes, searchQuery } = useSelector((state: RootState) => state.notes);
-    const dispatch = useDispatch<AppDispatch>();
-    
+  const dispatch = useDispatch<AppDispatch>();
+
   // Filter notes based on search
   const filtered = notes.filter((n) =>
     n.title.toLowerCase().includes(searchQuery.toLowerCase())
